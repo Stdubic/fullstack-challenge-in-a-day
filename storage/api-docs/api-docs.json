@@ -1,0 +1,246 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Trading Platform API",
+        "description": "API documentation for the Trading Platform - A real-time cryptocurrency trading platform",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/",
+            "description": "API Server"
+        }
+    ],
+    "paths": {
+        "/api/market/stats": {
+            "get": {
+                "tags": [
+                    "Market"
+                ],
+                "summary": "Get market statistics",
+                "description": "Get 24h market statistics including volume, high/low, and price changes",
+                "operationId": "33450115dd1a400c5ece2070637b6317",
+                "parameters": [
+                    {
+                        "name": "symbol",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "BTC",
+                                "ETH"
+                            ]
+                        },
+                        "example": "BTC"
+                    },
+                    {
+                        "name": "hours",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "example": 24
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Market statistics",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "symbol": {
+                                            "type": "string"
+                                        },
+                                        "last_price": {
+                                            "type": "number",
+                                            "format": "decimal"
+                                        },
+                                        "high": {
+                                            "type": "number",
+                                            "format": "decimal"
+                                        },
+                                        "low": {
+                                            "type": "number",
+                                            "format": "decimal"
+                                        },
+                                        "volume": {
+                                            "type": "number",
+                                            "format": "decimal"
+                                        },
+                                        "volume_usd": {
+                                            "type": "number",
+                                            "format": "decimal"
+                                        },
+                                        "price_change_percent": {
+                                            "type": "number",
+                                            "format": "decimal"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/market/ticker": {
+            "get": {
+                "tags": [
+                    "Market"
+                ],
+                "summary": "Get market ticker",
+                "description": "Get real-time ticker data including last price, best bid/ask, and spread",
+                "operationId": "cce7f409935402a341039c8f61dc5c14",
+                "parameters": [
+                    {
+                        "name": "symbol",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "BTC",
+                                "ETH"
+                            ]
+                        },
+                        "example": "BTC"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Ticker data",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "symbol": {
+                                            "type": "string"
+                                        },
+                                        "last_price": {
+                                            "type": "number",
+                                            "format": "decimal"
+                                        },
+                                        "best_bid": {
+                                            "type": "number",
+                                            "format": "decimal"
+                                        },
+                                        "best_ask": {
+                                            "type": "number",
+                                            "format": "decimal"
+                                        },
+                                        "spread": {
+                                            "type": "number",
+                                            "format": "decimal"
+                                        },
+                                        "spread_percent": {
+                                            "type": "number",
+                                            "format": "decimal"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/profile": {
+            "get": {
+                "tags": [
+                    "Profile"
+                ],
+                "summary": "Get user profile",
+                "description": "Returns the authenticated user's balance and assets",
+                "operationId": "f1784685f8270527da017b3616288443",
+                "responses": {
+                    "200": {
+                        "description": "Successful response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "balance": {
+                                            "type": "number",
+                                            "format": "decimal",
+                                            "example": 10000
+                                        },
+                                        "assets": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "symbol": {
+                                                        "type": "string",
+                                                        "example": "BTC"
+                                                    },
+                                                    "amount": {
+                                                        "type": "number",
+                                                        "format": "decimal",
+                                                        "example": 0.5
+                                                    },
+                                                    "locked_amount": {
+                                                        "type": "number",
+                                                        "format": "decimal",
+                                                        "example": 0.1
+                                                    },
+                                                    "available": {
+                                                        "type": "number",
+                                                        "format": "decimal",
+                                                        "example": 0.4
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "sanctum": {
+                "type": "http",
+                "bearerFormat": "JWT",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Market",
+            "description": "Market"
+        },
+        {
+            "name": "Profile",
+            "description": "Profile"
+        }
+    ]
+}
